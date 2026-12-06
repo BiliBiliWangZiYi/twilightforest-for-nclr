@@ -74,6 +74,13 @@ VANILLA_SPECIAL = {
     "minecraft:end_cube", "minecraft:head", "minecraft:player_head",
     "minecraft:shulker_box", "minecraft:shield", "minecraft:trident",
 }
+# `minecraft:display_context` cases are validated against vanilla's `ItemDisplayContext`; Twilight
+# Forest extends it with `twilightforest:jarred`, which this engine rejects outright.
+DISPLAY_CONTEXTS = {
+    "none", "thirdperson_lefthand", "thirdperson_righthand", "firstperson_lefthand",
+    "firstperson_righthand", "head", "gui", "ground", "fixed", "on_shelf",
+}
+
 COMPONENTS = set("""
 minecraft:additional_trade_cost minecraft:attack_animation minecraft:attack_range
 minecraft:attribute_modifiers minecraft:axolotl/variant minecraft:banner_patterns
@@ -398,17 +405,39 @@ def normalize_node(node, name):
             return {"type": "minecraft:model", "model": node["model"]}
         return fallback_node(name)
     out = dict(node)
+    if kind == "minecraft:select" and node.get("property") == "minecraft:display_context":
+        cases = []
+        for case in node.get("cases", []) or []:
+            when = case.get("when")
+            raw = when if isinstance(when, list) else [when]
+            if any(v not in DISPLAY_CONTEXTS for v in raw):
+                stats["select cases dropped"] += 1
+                continue
+            cases.append(case)
+        out["cases"] = cases
     if isinstance(node.get("models"), list):
         out["models"] = [normalize_node(m, name) for m in node["models"]]
     elif isinstance(node.get("models"), dict):
         out["models"] = {k: normalize_node(v, name) for k, v in node["models"].items()}
+    if isinstance(out.get("models"), list):
+        deduped, seen_models = [], set()
+        for model in out["models"]:
+            key = json.dumps(model, sort_keys=True)
+            if key in seen_models:
+                stats["duplicate composite models dropped"] += 1
+                continue
+            seen_models.add(key)
+            deduped.append(model)
+        if not deduped:
+            return {"type": "minecraft:empty"}
+        out["models"] = deduped
     for key in ("on_true", "on_false", "fallback", "base_model"):
         if isinstance(node.get(key), dict):
             out[key] = normalize_node(node[key], name)
-    if isinstance(node.get("cases"), list):
+    if "cases" in out and isinstance(out["cases"], list):
         out["cases"] = [
             dict(case, model=normalize_node(case.get("model", {}), name))
-            for case in node["cases"]
+            for case in out["cases"]
         ]
     if isinstance(node.get("entries"), list):
         out["entries"] = [
@@ -458,10 +487,34 @@ def pass_missing_templates():
         stats["vanilla templates inlined"] += 1
 
 
+def pass_model_display():
+    """Drop `display` contexts the engine's `ItemDisplayContext` has no slot for: a model key
+    outside vanilla's ten is never read, and Twilight Forest's `twilightforest:jarred` only
+    applies while the item sits in one of its own masonry jars."""
+    for path in sorted(glob.glob(os.path.join(ASSETS, "models", "**", "*.json"), recursive=True)):
+        try:
+            model = load(path)
+        except ValueError:
+            continue
+        display = model.get("display")
+        if not isinstance(display, dict):
+            continue
+        kept = {k: v for k, v in display.items() if k in DISPLAY_CONTEXTS}
+        if len(kept) == len(display):
+            continue
+        if kept:
+            model["display"] = kept
+        else:
+            model.pop("display")
+        dump(path, model)
+        stats["display contexts dropped"] += len(display) - len(kept)
+
+
 def main():
     pass_declarations()
     pass_blockstates()
     pass_items()
+    pass_model_display()
     pass_missing_templates()
     for key, value in stats.items():
         print(f"{key}: {value}")

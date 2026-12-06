@@ -3,7 +3,7 @@
 Port of [Twilight Forest](https://github.com/TeamTwilight/twilightforest) to the Horizon mod API, built for the pinned 6-patch SDK (`69ab572` + patches 0001-0006).
 
 - Mod id: `twilightforest`
-- Version: `0.7.4`
+- Version: `0.7.5`
 - License: `LGPL-2.1-only` — the upstream license file is included verbatim in this repository.
 - Credits: Original Twilight Forest by TeamTwilight; ported to Horizon.
 
@@ -11,7 +11,13 @@ The Twilight Forest dimension: its biomes and terrain, with the mod's own struct
 
 ## Assets
 
-`0.7.4` makes the assets load on the 6-patch client: `normalize_assets.py` (re-runnable, in this
+`0.7.5` closes the last asset errors: the nine trophy item definitions carried a
+`twilightforest:jarred` display context, which this engine's `ItemDisplayContext` has no slot for and
+rejects outright, and `0.7.4`'s synthesized `composite` nodes repeated the same model. Every item
+definition, blockstate and model now decodes with the engine's own decoder (663 / 528 / 2092 files,
+none failing).
+
+`0.7.4` made the assets load on the 6-patch client at all: `normalize_assets.py` (re-runnable, in this
 repository) declares the block state properties each blockstate needs, rewrites the Fabric-format
 blockstates (`fabric:type` variants) as vanilla `variants`/`multipart`, replaces Twilight Forest's
 own item model types and special model types with vanilla nodes, and inlines the
