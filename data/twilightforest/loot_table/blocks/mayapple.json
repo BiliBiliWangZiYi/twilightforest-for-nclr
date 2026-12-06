@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"conditions":[{"predicate":{"items":"minecraft:shears"},"type":"minecraft:match_tool"}],"entries":[{"type":"minecraft:item","name":"twilightforest:mayapple"}],"rolls":1.0}]}

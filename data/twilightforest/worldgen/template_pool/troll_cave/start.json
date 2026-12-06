@@ -1,0 +1,1 @@
+{"name":"twilightforest:troll_cave/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:troll_cave","processors":"minecraft:empty","projection":"rigid"}}]}

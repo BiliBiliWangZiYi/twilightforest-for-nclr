@@ -1,0 +1,1 @@
+{"name":"twilightforest:final_castle/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:final_castle","processors":"minecraft:empty","projection":"rigid"}}]}

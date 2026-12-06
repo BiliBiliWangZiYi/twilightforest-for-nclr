@@ -1,0 +1,1 @@
+{"name":"twilightforest:yeti_cave/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:yeti_cave","processors":"minecraft:empty","projection":"rigid"}}]}

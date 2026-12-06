@@ -1,0 +1,1 @@
+{"type":"minecraft:add","left":"minecraft:overworld/final_density","right":{"type":"minecraft:mul","left":{"type":"minecraft:noise","noise":"minecraft:surface","xz_scale":0.02,"y_scale":0.0},"right":0.12}}

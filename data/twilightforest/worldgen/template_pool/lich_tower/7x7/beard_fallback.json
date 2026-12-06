@@ -1,0 +1,1 @@
+{"name":"twilightforest:lich_tower/7x7/beard_fallback","fallback":"minecraft:empty","elements":[{"weight":100,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:lich_tower/7x7/beard_flat","processors":"minecraft:empty","projection":"rigid"}}]}

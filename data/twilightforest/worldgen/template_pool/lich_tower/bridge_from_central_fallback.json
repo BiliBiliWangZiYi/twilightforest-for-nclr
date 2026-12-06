@@ -1,0 +1,1 @@
+{"name":"twilightforest:lich_tower/bridge_from_central_fallback","fallback":"minecraft:empty","elements":[{"weight":100,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:lich_tower/central_bridge","processors":"minecraft:empty","projection":"rigid"}}]}

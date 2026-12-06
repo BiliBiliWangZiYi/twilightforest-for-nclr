@@ -1,0 +1,1 @@
+{"name":"twilightforest:courtyard/center","fallback":"minecraft:empty","elements":[{"weight":100,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:courtyard/spawner","processors":"minecraft:empty","projection":"rigid"}}]}

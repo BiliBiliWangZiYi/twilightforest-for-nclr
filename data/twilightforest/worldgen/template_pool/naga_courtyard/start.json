@@ -1,0 +1,1 @@
+{"name":"twilightforest:naga_courtyard/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:naga_courtyard","processors":"minecraft:empty","projection":"rigid"}}]}

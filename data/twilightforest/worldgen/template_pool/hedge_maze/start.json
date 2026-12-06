@@ -1,0 +1,1 @@
+{"name":"twilightforest:hedge_maze/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:hedge_maze","processors":"minecraft:empty","projection":"rigid"}}]}

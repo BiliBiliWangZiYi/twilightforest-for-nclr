@@ -1,0 +1,272 @@
+{
+ "adherent": {
+  "model": "AdherentModel",
+  "renderer": "AdherentRenderer",
+  "texture": "adherent"
+ },
+ "alpha_yeti": {
+  "model": "AlphaYetiModel",
+  "renderer": "AlphaYetiRenderer",
+  "texture": "yetialpha"
+ },
+ "bighorn": {
+  "model": "BighornModel",
+  "renderer": "BighornRenderer",
+  "texture": "bighorn"
+ },
+ "block_chain": {
+  "model": "SpikeBlockModel",
+  "renderer": "BlockChainRenderer",
+  "texture": "block_and_chain"
+ },
+ "block_chain_goblin": {
+  "model": "BlockChainGoblinModel",
+  "renderer": "BlockChainGoblinRenderer",
+  "texture": "blockgoblin"
+ },
+ "boar": {
+  "model": "BoarModel",
+  "renderer": "BoarRenderer",
+  "texture": "wildboar"
+ },
+ "carminite_golem": {
+  "model": "CarminiteGolemModel",
+  "renderer": "CarminiteGolemRenderer",
+  "texture": "carminitegolem"
+ },
+ "cube_of_annihilation": {
+  "model": "CubeOfAnnihilationModel",
+  "renderer": "CubeOfAnnihilationRenderer",
+  "texture": "cubeofannihilation"
+ },
+ "death_tome": {
+  "model": "DeathTomeModel",
+  "renderer": "DeathTomeRenderer",
+  "texture": "textures/entity/enchantment/enchanting_table_book"
+ },
+ "deer": {
+  "model": "DeerModel",
+  "renderer": "DeerRenderer",
+  "texture": "wilddeer"
+ },
+ "default_arrow": {
+  "model": null,
+  "renderer": "DefaultArrowRenderer",
+  "texture": "textures/entity/projectiles/arrow"
+ },
+ "fire_beetle": {
+  "model": "FireBeetleModel",
+  "renderer": "FireBeetleRenderer",
+  "texture": "firebeetle"
+ },
+ "harbinger_cube": {
+  "model": "HarbingerCubeModel",
+  "renderer": "HarbingerCubeRenderer",
+  "texture": "apocalypse2"
+ },
+ "helmet_crab": {
+  "model": "HelmetCrabModel",
+  "renderer": "HelmetCrabRenderer",
+  "texture": "helmetcrab"
+ },
+ "hydra": {
+  "model": "HydraModel",
+  "renderer": "HydraRenderer",
+  "texture": "hydra4"
+ },
+ "hydra_head": {
+  "model": null,
+  "renderer": "HydraHeadRenderer",
+  "texture": "hydra4"
+ },
+ "hydra_mortar": {
+  "model": "HydraMortarModel",
+  "renderer": "HydraMortarRenderer",
+  "texture": "hydramortar"
+ },
+ "hydra_neck": {
+  "model": null,
+  "renderer": "HydraNeckRenderer",
+  "texture": "hydra4"
+ },
+ "ice_crystal": {
+  "model": "IceCrystalModel",
+  "renderer": "IceCrystalRenderer",
+  "texture": "icecrystal"
+ },
+ "knight_phantom": {
+  "model": "KnightPhantomModel",
+  "renderer": "KnightPhantomRenderer",
+  "texture": "phantomskeleton"
+ },
+ "kobold": {
+  "model": "KoboldModel",
+  "renderer": "KoboldRenderer",
+  "texture": "kobold"
+ },
+ "lich": {
+  "model": "LichModel",
+  "renderer": "LichRenderer",
+  "texture": "twilightlich64"
+ },
+ "lich_renderer$1": {
+  "model": null,
+  "renderer": "LichRenderer$1",
+  "texture": "twilightlich64_eyes"
+ },
+ "lower_goblin_knight": {
+  "model": "LowerGoblinKnightModel",
+  "renderer": "LowerGoblinKnightRenderer",
+  "texture": "doublegoblin"
+ },
+ "loyal_zombie": {
+  "model": "ZombieModel",
+  "renderer": "LoyalZombieRenderer",
+  "texture": "textures/entity/zombie/zombie"
+ },
+ "maze_slime": {
+  "model": "SlimeModel",
+  "renderer": "MazeSlimeRenderer",
+  "texture": "mazeslime"
+ },
+ "minoshroom": {
+  "model": "MinoshroomModel",
+  "renderer": "MinoshroomRenderer",
+  "texture": "minoshroomtaur"
+ },
+ "minotaur": {
+  "model": "MinotaurModel",
+  "renderer": "MinotaurRenderer",
+  "texture": "minotaur"
+ },
+ "mist_wolf": {
+  "model": "MistWolfModel",
+  "renderer": "MistWolfRenderer",
+  "texture": "mistwolf"
+ },
+ "moonworm_shot": {
+  "model": "MoonwormModel",
+  "renderer": "MoonwormShotRenderer",
+  "texture": "moonworm"
+ },
+ "mosquito_swarm": {
+  "model": "MosquitoSwarmModel",
+  "renderer": "MosquitoSwarmRenderer",
+  "texture": "mosquitoswarm"
+ },
+ "naga": {
+  "model": "NagaModel",
+  "renderer": "NagaRenderer",
+  "texture": "nagahead"
+ },
+ "naga_segment": {
+  "model": null,
+  "renderer": "NagaSegmentRenderer",
+  "texture": "nagasegment"
+ },
+ "pinch_beetle": {
+  "model": "PinchBeetleModel",
+  "renderer": "PinchBeetleRenderer",
+  "texture": "pinchbeetle"
+ },
+ "quest_ram": {
+  "model": "QuestRamModel",
+  "renderer": "QuestRamRenderer",
+  "texture": "questram"
+ },
+ "redcap": {
+  "model": "RedcapModel",
+  "renderer": "RedcapRenderer",
+  "texture": "redcap"
+ },
+ "redcap_sapper": {
+  "model": "RedcapModel",
+  "renderer": "RedcapSapperRenderer",
+  "texture": "redcapsapper"
+ },
+ "rising_zombie": {
+  "model": "RisingZombieModel",
+  "renderer": "RisingZombieRenderer",
+  "texture": "textures/entity/zombie/zombie"
+ },
+ "roving_cube": {
+  "model": "CubeOfAnnihilationModel",
+  "renderer": "RovingCubeRenderer",
+  "texture": "cubeofannihilation"
+ },
+ "skeleton_druid": {
+  "model": "SkeletonDruidModel",
+  "renderer": "SkeletonDruidRenderer",
+  "texture": "skeletondruid"
+ },
+ "slime_beetle": {
+  "model": "SlimeBeetleModel",
+  "renderer": "SlimeBeetleRenderer",
+  "texture": "slimebeetle"
+ },
+ "snow_guardian": {
+  "model": "NoopModel",
+  "renderer": "SnowGuardianRenderer",
+  "texture": "textures/entity/zombie/zombie"
+ },
+ "snow_queen": {
+  "model": "SnowQueenModel",
+  "renderer": "SnowQueenRenderer",
+  "texture": "snowqueen"
+ },
+ "squirrel": {
+  "model": "SquirrelModel",
+  "renderer": "SquirrelRenderer",
+  "texture": "squirrel2"
+ },
+ "stable_ice_core": {
+  "model": "StableIceCoreModel",
+  "renderer": "StableIceCoreRenderer",
+  "texture": "iceshooter"
+ },
+ "t_f_ghast": {
+  "model": null,
+  "renderer": "TFGhastRenderer",
+  "texture": "towerghast"
+ },
+ "towerwood_borer": {
+  "model": "SilverfishModel",
+  "renderer": "TowerwoodBorerRenderer",
+  "texture": "towertermite"
+ },
+ "troll": {
+  "model": "TrollModel",
+  "renderer": "TrollRenderer",
+  "texture": "troll"
+ },
+ "unstable_ice_core": {
+  "model": "UnstableIceCoreModel",
+  "renderer": "UnstableIceCoreRenderer",
+  "texture": "iceexploder"
+ },
+ "upper_goblin_knight": {
+  "model": "UpperGoblinKnightModel",
+  "renderer": "UpperGoblinKnightRenderer",
+  "texture": "doublegoblin"
+ },
+ "ur_ghast": {
+  "model": "UrGhastModel",
+  "renderer": "UrGhastRenderer",
+  "texture": "towerboss"
+ },
+ "winter_wolf": {
+  "model": "HostileWolfModel",
+  "renderer": "WinterWolfRenderer",
+  "texture": "winterwolf"
+ },
+ "wraith": {
+  "model": "WraithModel",
+  "renderer": "WraithRenderer",
+  "texture": "ghost"
+ },
+ "yeti": {
+  "model": "YetiModel",
+  "renderer": "YetiRenderer",
+  "texture": "yeti2"
+ }
+}

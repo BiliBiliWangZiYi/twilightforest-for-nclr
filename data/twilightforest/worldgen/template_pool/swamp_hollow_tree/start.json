@@ -1,0 +1,1 @@
+{"name":"twilightforest:swamp_hollow_tree/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:swamp_hollow_tree","processors":"minecraft:empty","projection":"rigid"}}]}

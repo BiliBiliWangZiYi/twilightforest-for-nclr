@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"conditions":[{"type":"minecraft:survives_explosion"}],"entries":[{"type":"minecraft:item","conditions":[{"block":"twilightforest:dark_door","properties":{"half":"lower"},"type":"minecraft:block_state_property"}],"name":"twilightforest:dark_door"}],"rolls":1.0}]}

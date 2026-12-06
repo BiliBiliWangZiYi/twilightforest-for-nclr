@@ -1,0 +1,1 @@
+{"name":"twilightforest:lich_tower/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:lich_tower/tower_foyer","processors":"minecraft:empty","projection":"rigid"}}]}

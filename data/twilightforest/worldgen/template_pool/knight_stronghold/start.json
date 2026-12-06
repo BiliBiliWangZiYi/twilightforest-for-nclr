@@ -1,0 +1,1 @@
+{"name":"twilightforest:knight_stronghold/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:knight_stronghold","processors":"minecraft:empty","projection":"rigid"}}]}

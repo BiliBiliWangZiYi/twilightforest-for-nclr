@@ -1,0 +1,1 @@
+{"name":"twilightforest:fallen_trunk/start","fallback":"minecraft:empty","elements":[{"weight":1,"element":{"element_type":"minecraft:single_pool_element","location":"twilightforest:fallen_trunk","processors":"minecraft:empty","projection":"rigid"}}]}
