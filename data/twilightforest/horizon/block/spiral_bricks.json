@@ -1,1 +1,1 @@
-{"template":"minecraft:stone_bricks","item":true}
+{"template":"minecraft:stone_bricks","item":true,"state_properties":{"axis":{"type":"enum","values":["x","y","z"]},"diagonal":{"type":"enum","values":["bottom_left","bottom_right","top_left","top_right"]}},"default_state":{"axis":"y","diagonal":"bottom_left"}}

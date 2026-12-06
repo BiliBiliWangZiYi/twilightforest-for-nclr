@@ -1,1 +1,1 @@
-{"template":"minecraft:quartz_pillar","item":true}
+{"template":"minecraft:quartz_pillar","item":true,"state_properties":{"east":{"type":"boolean"},"west":{"type":"boolean"},"up":{"type":"boolean"},"down":{"type":"boolean"},"north":{"type":"boolean"},"south":{"type":"boolean"}},"default_state":{"east":"false","west":"false","up":"false","down":"false","north":"false","south":"false"}}

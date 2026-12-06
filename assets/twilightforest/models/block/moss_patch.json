@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","textures":{"particle":"twilightforest:block/mosspatch","all":"twilightforest:block/mosspatch"},"elements":[{"from":[0,0,0],"to":[16,1,16],"faces":{"down":{"texture":"#all","cullface":"down"},"up":{"texture":"#all","tintindex":0},"north":{"texture":"#all"},"south":{"texture":"#all"},"west":{"texture":"#all"},"east":{"texture":"#all"}}}]}

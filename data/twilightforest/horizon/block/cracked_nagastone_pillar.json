@@ -1,1 +1,1 @@
-{"template":"minecraft:quartz_pillar","item":true}
+{"template":"minecraft:quartz_pillar","item":true,"state_properties":{"reversed":{"type":"boolean"}},"default_state":{"reversed":"false"}}

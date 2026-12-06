@@ -1,1 +1,1 @@
-{"template":"minecraft:stone"}
+{"template":"minecraft:stone","state_properties":{"active":{"type":"boolean"}},"default_state":{"active":"false"}}

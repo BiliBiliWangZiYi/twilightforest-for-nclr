@@ -1,1 +1,1 @@
-{"template":"minecraft:stone"}
+{"template":"minecraft:stone","state_properties":{"facing":{"type":"enum","values":["east","north","south","west"]},"variant":{"type":"enum","values":["ladder","ladder_waterlogged","vine"]}},"default_state":{"facing":"north","variant":"ladder"}}

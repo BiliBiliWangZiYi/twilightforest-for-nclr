@@ -1,1 +1,1 @@
-{"template":"minecraft:stone","item":true}
+{"template":"minecraft:stone","item":true,"state_properties":{"state":{"type":"enum","values":["builder_active","builder_inactive","builder_timeout"]}},"default_state":{"state":"builder_active"}}

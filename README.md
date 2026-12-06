@@ -3,11 +3,20 @@
 Port of [Twilight Forest](https://github.com/TeamTwilight/twilightforest) to the Horizon mod API, built for the pinned 6-patch SDK (`69ab572` + patches 0001-0006).
 
 - Mod id: `twilightforest`
-- Version: `0.7.3`
+- Version: `0.7.4`
 - License: `LGPL-2.1-only` — the upstream license file is included verbatim in this repository.
 - Credits: Original Twilight Forest by TeamTwilight; ported to Horizon.
 
 The Twilight Forest dimension: its biomes and terrain, with the mod's own structures. A port of TeamTwilight's Twilight Forest to the Horizon mod API.
+
+## Assets
+
+`0.7.4` makes the assets load on the 6-patch client: `normalize_assets.py` (re-runnable, in this
+repository) declares the block state properties each blockstate needs, rewrites the Fabric-format
+blockstates (`fabric:type` variants) as vanilla `variants`/`multipart`, replaces Twilight Forest's
+own item model types and special model types with vanilla nodes, and inlines the
+`minecraft:block/template_farmland` geometry the prepared tables leave out. The item textures and
+item models the port had not carried over are taken from the upstream jar.
 
 ## Build
 

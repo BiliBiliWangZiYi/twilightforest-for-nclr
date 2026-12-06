@@ -1,1 +1,1 @@
-{"template":"minecraft:oak_fence","item":true}
+{"template":"minecraft:oak_fence","item":true,"state_properties":{"post":{"type":"enum","values":["capped","post"]},"north_fence":{"type":"enum","values":["bottom","full","middle","top"]},"east_fence":{"type":"enum","values":["bottom","full","middle","top"]},"south_fence":{"type":"enum","values":["bottom","full","middle","top"]},"west_fence":{"type":"enum","values":["bottom","full","middle","top"]}},"default_state":{"post":"post","north_fence":"bottom","east_fence":"bottom","south_fence":"bottom","west_fence":"bottom"}}

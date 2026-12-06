@@ -1,1 +1,1 @@
-{"template":"minecraft:stone","item":true}
+{"template":"minecraft:stone","item":true,"state_properties":{"left":{"type":"boolean"},"facing":{"type":"enum","values":["east","north","south","west"]},"right":{"type":"boolean"}},"default_state":{"left":"false","facing":"north","right":"false"}}

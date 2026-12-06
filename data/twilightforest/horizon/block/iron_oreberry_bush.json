@@ -1,1 +1,1 @@
-{"template":"minecraft:stone","item":true}
+{"template":"minecraft:stone","item":true,"state_properties":{"age":{"type":"enum","values":["0","1","2","3"]},"layers":{"type":"enum","values":["0","1","2","3","4","5","6","7","8"]}},"default_state":{"age":"0","layers":"1"}}

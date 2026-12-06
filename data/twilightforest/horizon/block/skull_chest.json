@@ -1,1 +1,1 @@
-{"template":"minecraft:stone","item":true}
+{"template":"minecraft:stone","item":true,"state_properties":{"multilogged":{"type":"enum","values":["air","basalt","lava","obsidian","stone","water"]}},"default_state":{"multilogged":"air"}}

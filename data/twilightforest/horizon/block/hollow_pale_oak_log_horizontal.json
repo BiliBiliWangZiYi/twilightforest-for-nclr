@@ -1,1 +1,1 @@
-{"template":"minecraft:stone"}
+{"template":"minecraft:stone","state_properties":{"axis":{"type":"enum","values":["x","z"]},"variant":{"type":"enum","values":["empty","moss","moss_and_grass","snow","waterlogged"]}},"default_state":{"axis":"x","variant":"empty"}}

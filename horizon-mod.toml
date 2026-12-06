@@ -1,6 +1,6 @@
 id = "twilightforest"
 name = "Twilight Forest"
-version = "0.7.3"
+version = "0.7.4"
 description = "The Twilight Forest dimension: its biomes and terrain, with the mod's own structures. A port of TeamTwilight's Twilight Forest to the Horizon mod API."
 authors = ["Twilight Forest port for Horizon"]
 license = "LGPL-2.1-only"
