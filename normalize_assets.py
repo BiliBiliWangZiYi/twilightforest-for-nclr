@@ -231,6 +231,10 @@ def convert_composite(name, variants):
 
 def convert_connected_texture(name, variants):
     """A plain cube (plus the pattern overlay) from the Fabric definition's own data."""
+    upstream = os.path.join(ASSETS, "models", "block", name + ".json")
+    if os.path.isfile(upstream):
+        # The mod ships the upstream model for this block: draw it as it is.
+        return {"variants": {key: {"model": f"{NS}:block/{name}"} for key in variants}}
     out = {}
     for key, value in variants.items():
         textures = value.get("textures", {})
