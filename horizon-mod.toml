@@ -1,7 +1,7 @@
 id = "twilightforest"
 name = "Twilight Forest"
-version = "0.7.5"
-description = "The Twilight Forest dimension: its biomes and terrain, with the mod's own structures. A port of TeamTwilight's Twilight Forest to the Horizon mod API."
+version = "0.7.11"
+description = "The Twilight Forest dimension: its biomes and terrain, with the mod's own structures, boss AI, a boss bar per boss, the bosses' summons and thrown attacks, and the bosses' own bodies, sizes, shadows and voices. A port of TeamTwilight's Twilight Forest to the Horizon mod API."
 authors = ["Twilight Forest port for Horizon"]
 license = "LGPL-2.1-only"
 credits = "Original Twilight Forest by TeamTwilight; ported to Horizon."
@@ -11,5 +11,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "02e5eb9c4427c749c1a8aa14e24b1e4d649e504859dd91865e2f570b683a012895bc41b2676207fcf559c7498ec46d76ba4fabc13688a84fbd73e99088096b89"
+sha512 = "a5e2a0bd9e4fe20aa1fc1e7e3206300e079a8423bc23f1d7dde129fc87773455f7f6cb2637ac134f2dd475c5701b4f73fd4968cb2f3a41c4b0c525b7879bf8e3"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

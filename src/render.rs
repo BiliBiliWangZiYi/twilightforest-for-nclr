@@ -29,11 +29,16 @@ fn box_faces(u: f32, v: f32, w: f32, h: f32, d: f32) -> [[f32; 4]; 6] {
     ]
 }
 
-/// A face of `mob`'s sheet at `uv`, given in texels.
-fn face(mob: &Mob, uv: [f32; 4]) -> Option<CubeFace<'static>> {
+/// A face of `mob`'s sheet at `uv`, given in texels. `texture` is the sheet a
+/// box wears when it differs from the mob's own (the Naga's body segments).
+fn face(
+    mob: &Mob,
+    uv: [f32; 4],
+    texture: Option<&'static str>,
+) -> Option<CubeFace<'static>> {
     let sx = 16.0 / mob.width;
     let sy = 16.0 / mob.height;
-    Some(CubeFace::new(mob.texture).with_uv([
+    Some(CubeFace::new(texture.unwrap_or(mob.texture)).with_uv([
         uv[0] * sx,
         uv[1] * sy,
         uv[2] * sx,
@@ -62,7 +67,18 @@ impl EntityRenderer for Body {
             let scale = living.scale * living.age_scale;
             draw.scale([scale, scale, scale]);
         }
-
+        // The model's own scale, which the original's renderer applies too: a
+        // ghast's cage is one block and its body is fourteen.
+        if self.mob.scale != 1.0 {
+            let s = self.mob.scale;
+            draw.scale([s, s, s]);
+        }
+        // Then up, in the model's own texels, so its lowest box stands on the
+        // feet: a box is placed from the model's pivot, which is not always
+        // its base, and the ghasts hang entirely below theirs.
+        if self.mob.lift != 0.0 {
+            draw.translate([0.0, self.mob.lift / 16.0, 0.0]);
+        }
         for cube in self.mob.cubes {
             draw_cube(draw, self.mob, cube);
         }
@@ -85,14 +101,14 @@ fn draw_cube(draw: &mut dyn BlockEntityDrawContext, mob: &Mob, cube: &Cube) {
 
     let faces = box_faces(cube.u, cube.v, cube.w, cube.h, cube.d);
     let quads = [
-        face(mob, faces[0]),
-        face(mob, faces[1]),
-        face(mob, faces[2]),
-        face(mob, faces[3]),
-        face(mob, faces[4]),
-        face(mob, faces[5]),
+        face(mob, faces[0], cube.texture),
+        face(mob, faces[1], cube.texture),
+        face(mob, faces[2], cube.texture),
+        face(mob, faces[3], cube.texture),
+        face(mob, faces[4], cube.texture),
+        face(mob, faces[5], cube.texture),
     ];
-    draw.cube([x0, y0, z0], [x1, y1, z1], quads, 0xFFFFFFFF);
+    draw.cube([x0, y0, z0], [x1, y1, z1], quads, mob.tint);
 }
 
 /// Registers one renderer per decoded model.

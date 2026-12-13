@@ -1,9 +1,9 @@
 # Twilight Forest for NCLR
 
-Port of [Twilight Forest](https://github.com/TeamTwilight/twilightforest) to the Horizon mod API, built for the pinned 6-patch SDK (`69ab572` + patches 0001-0006).
+Port of [Twilight Forest](https://github.com/TeamTwilight/twilightforest) to the Horizon mod API, built for the current NCLR engine (`69ab572` + NCLR's 45 iOS patches + NclRf's engine series).
 
 - Mod id: `twilightforest`
-- Version: `0.7.5`
+- Version: `0.7.11`
 - License: `LGPL-2.1-only` — the upstream license file is included verbatim in this repository.
 - Credits: Original Twilight Forest by TeamTwilight; ported to Horizon.
 

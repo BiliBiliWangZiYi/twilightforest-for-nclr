@@ -1,4 +1,4 @@
-//! Server-side gameplay for the port and its boss bar.
+//! Server-side gameplay for the port.
 //!
 //! The original mod's portal is a multi-block structure with its own Java
 //! block behaviour. This port only has a data-driven block, so the walk-in
@@ -6,13 +6,9 @@
 //! feet and move them between the Overworld and `twilightforest:twilight_forest`.
 //!
 //! A small return portal is built once at the arrival site, otherwise a player
-//! who entered the forest would have no way back. A Naga is spawned once near
-//! that site and a custom boss bar follows its health, since the original boss
-//! spawner blocks have no behaviour in this port.
-use mod_api::{
-    BlockKey, BlockUpdateFlags, BossBarRef, EntityRef, ServerHost, ServerTickEvent,
-    ServerTickPhase, SpawnReason, Text,
-};
+//! who entered the forest would have no way back. Bosses, their bars and their
+//! fights live in `boss`.
+use mod_api::{BlockKey, BlockUpdateFlags, ServerHost, ServerTickEvent, ServerTickPhase};
 use std::collections::HashMap;
 use std::sync::Mutex;
 
@@ -32,8 +28,6 @@ pub struct PortalState {
     cooldown: HashMap<u128, u64>,
     last_overworld: HashMap<u128, [f64; 3]>,
     hub_ready: bool,
-    boss_attempted: bool,
-    boss: Option<(EntityRef, BossBarRef)>,
 }
 
 impl Default for PortalState {
@@ -43,8 +37,6 @@ impl Default for PortalState {
             cooldown: HashMap::new(),
             last_overworld: HashMap::new(),
             hub_ready: false,
-            boss_attempted: false,
-            boss: None,
         }
     }
 }
@@ -62,7 +54,6 @@ pub fn on_server_tick(host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>
     let players = host.players().server_players();
     if players.iter().any(|player| in_twilight(host, *player)) {
         ensure_hub(host, &mut state);
-        update_boss(host, &mut state);
     }
 
     let Some(portal) = host.block_key(PORTAL_BLOCK) else {
@@ -177,64 +168,4 @@ fn ensure_hub(host: &mut dyn ServerHost, state: &mut PortalState) {
     state.hub_ready = level
         .block_state(host, [PORTAL_X, FLOOR_Y + 1, PORTAL_Z])
         .is_some_and(|actual| actual.block() == portal.block());
-}
-
-/// Spawn one Naga by the hub and keep a custom boss bar in step with it. The
-/// original boss spawners are plain blocks in this port, so this is the only
-/// boss a player can actually meet here.
-fn update_boss(host: &mut dyn ServerHost, state: &mut PortalState) {
-    let Some(level) = host.level(DIMENSION) else {
-        return;
-    };
-    if !state.boss_attempted {
-        let Some(entity) = level.spawn_mob(
-            host,
-            "twilightforest:naga",
-            [20.5, FLOOR_Y as f64 + 2.0, 0.5],
-            SpawnReason::Command,
-        ) else {
-            return;
-        };
-        state.boss_attempted = true;
-        let bar = host.boss_bar("twilightforest:naga").or_else(|| {
-            host.create_boss_bar("twilightforest:naga", Text::literal("Naga"))
-                .ok()
-                .flatten()
-        });
-        let Some(bar) = bar else {
-            return;
-        };
-        let max = host
-            .mob(entity)
-            .and_then(|mob| mob.living().max_health(host))
-            .unwrap_or(60.0)
-            .ceil() as i32;
-        bar.set_max(host, max);
-        bar.set_value(host, max);
-        bar.set_visible(host, true);
-        state.boss = Some((entity, bar));
-    }
-
-    let Some((entity, bar)) = state.boss else {
-        return;
-    };
-    let Some(mob) = host.mob(entity) else {
-        bar.set_visible(host, false);
-        state.boss = None;
-        return;
-    };
-    let living = mob.living();
-    let Some(max) = living.max_health(host).filter(|max| *max > 0.0) else {
-        bar.set_visible(host, false);
-        state.boss = None;
-        return;
-    };
-    let value = living.health(host).unwrap_or(0.0).max(0.0).ceil() as i32;
-    bar.set_max(host, max.ceil() as i32);
-    bar.set_value(host, value);
-    if let Some(players) = level.online_players(host) {
-        for player in players {
-            bar.add_player(host, player);
-        }
-    }
 }

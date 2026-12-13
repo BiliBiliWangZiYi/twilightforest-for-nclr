@@ -14,6 +14,7 @@ use mod_api::{
     RegisterEntityRenderersEvent, Registrar, RegistrationContext, ServerHost, ServerTickEvent,
 };
 mod compass;
+mod boss;
 mod cubes;
 mod portal;
 mod render;
@@ -145,6 +146,23 @@ impl Hooks for TwilightForest {
     fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
         portal::on_server_tick(host, event, &self.portal);
         compass::on_server_tick(host, event, &self.compass);
+        boss::on_server_tick(host);
+    }
+
+    /// Gives a boss its goals as it joins a level. Goals go in here rather
+    /// than at construction: a mob's own tick holds its goal selectors out.
+    fn entity_join_level(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut mod_api::EntityJoinLevelEvent<'_>,
+    ) -> mod_api::Flow {
+        boss::on_join(host, event)
+    }
+
+    /// Sizes a boss to the box the original gives it. Its type copies a
+    /// zombie's, and a template's size is what a content file cannot change.
+    fn entity_size(&self, host: &dyn mod_api::Host, event: &mut mod_api::EntitySizeEvent<'_>) {
+        boss::on_entity_size(host, event);
     }
 
     /// The map items act as compasses: while one is held, draw an arrow to the
